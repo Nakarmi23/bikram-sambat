@@ -1,7 +1,6 @@
 {
   "name": "@nakarmi23/react-bs-ad-calendar",
   "version": "1.0.1",
-  "private": true,
   "description": "A React based UI component library for building Bikram Sambat and Gregorian Calendars and Date Pickers",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -78,5 +77,5 @@
       "optional": true
     }
   },
-  "private": false
+  "private": true
 }
