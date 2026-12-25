@@ -410,6 +410,8 @@ export class BikramSambat implements BikramSambatProps {
   isSame(date: BikramSambat | Date, unit: UnitType = 'day'): boolean {
     if (unit === 'month' || unit === 'year') {
       if (date instanceof Date) date = BikramSambat.fromAD(date);
+      else if (!(date instanceof BikramSambat))
+        throw new Error('Invalid compare value');
 
       if (unit === 'month')
         return this.bsMonth === date.bsMonth && this.bsYear === date.bsYear;
@@ -432,6 +434,8 @@ export class BikramSambat implements BikramSambatProps {
   isBefore(date: BikramSambat | Date, unit: UnitType = 'day'): boolean {
     if (unit === 'month' || unit === 'year') {
       if (date instanceof Date) date = BikramSambat.fromAD(date);
+      else if (!(date instanceof BikramSambat))
+        throw new Error('Invalid compare value');
 
       if (unit === 'month') {
         if (this.bsYear === date.bsYear) return this.bsMonth < date.bsMonth;
@@ -458,6 +462,8 @@ export class BikramSambat implements BikramSambatProps {
   isAfter(date: BikramSambat | Date, unit: UnitType = 'day'): boolean {
     if (unit === 'month' || unit === 'year') {
       if (date instanceof Date) date = BikramSambat.fromAD(date);
+      else if (!(date instanceof BikramSambat))
+        throw new Error('Invalid compare value');
 
       if (unit === 'month') {
         if (this.bsYear === date.bsYear) return this.bsMonth > date.bsMonth;
