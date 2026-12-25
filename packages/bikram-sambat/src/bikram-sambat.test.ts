@@ -145,6 +145,17 @@ describe('Bikram Sambat', () => {
     expect(yearSubDate.adDate.toLocaleDateString()).toBe('3/9/2021');
   });
 
+  test.each(['month', 'year'] as const)(
+    'rejects invalid comparison values for %s',
+    (unit) => {
+      const date = BikramSambat.parse('2081-06-15');
+      const invalid = { bsMonth: 6, bsYear: 2081 } as never;
+      expect(() => date.isSame(invalid, unit)).toThrow('Invalid compare value');
+      expect(() => date.isBefore(invalid, unit)).toThrow('Invalid compare value');
+      expect(() => date.isAfter(invalid, unit)).toThrow('Invalid compare value');
+    }
+  );
+
   test('Date Comparison: isSame', () => {
     const date = BikramSambat.parse('2081-03-16');
     const sameBsDate = BikramSambat.fromAD('2024-06-30');
