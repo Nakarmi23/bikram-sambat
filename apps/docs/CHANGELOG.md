@@ -1,5 +1,13 @@
 # @repo/docs
 
+## 1.0.17
+
+### Patch Changes
+
+- Updated dependencies [f026df7]
+- Updated dependencies [54699ff]
+  - @nakarmi23/bikram-sambat@1.5.0
+
 ## 1.0.16
 
 ### Patch Changes
