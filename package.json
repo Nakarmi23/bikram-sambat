@@ -15,9 +15,9 @@
     "storybook": "turbo storybook"
   },
   "devDependencies": {
-    "prettier": "^3.3.3",
-    "turbo": "^2.2.1",
-    "typedoc": "^0.26.7",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typedoc": "^0.28.20",
     "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@8.15.6",
