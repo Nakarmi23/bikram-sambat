@@ -1,5 +1,15 @@
 # @nakarmi23/bikram-sambat
 
+## 1.5.0
+
+### Minor Changes
+
+- f026df7: Accept `dayjs.Dayjs` instances in `fromAD`, `isSame`, `isBefore`, `isAfter` and `isBetween`, alongside the existing `Date`, `string` and `BikramSambat` inputs.
+
+### Patch Changes
+
+- 54699ff: Reject invalid inputs in `isSame`, `isBefore` and `isAfter` for month and year comparisons, matching the existing day comparison behaviour.
+
 ## 1.4.9
 
 ### Patch Changes
