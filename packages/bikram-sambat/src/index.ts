@@ -512,7 +512,7 @@ export class BikramSambat implements BikramSambatProps {
    * @throws {Error} Throws an error if the value is not a number or is out of range (1970 - 2111).
    */
   year(value?: number): number | BikramSambat {
-    if (!value) return this.get('year');
+    if (value === undefined) return this.get('year');
     if (typeof value != 'number')
       throw new Error(`Invalid value ${value}. Value must be a number.`);
 
@@ -546,7 +546,7 @@ export class BikramSambat implements BikramSambatProps {
    * @throws {Error} - Throws an error if the value is not a number.
    */
   month(value?: number): number | BikramSambat {
-    if (!value) return this.get('month');
+    if (value === undefined) return this.get('month');
     if (typeof value != 'number')
       throw new Error(`Invalid value ${value}. Value must be a number.`);
 
@@ -576,7 +576,7 @@ export class BikramSambat implements BikramSambatProps {
    * @throws {Error} Throws an error if the value is not a number.
    */
   date(value?: number): number | BikramSambat {
-    if (!value) return this.get('date');
+    if (value === undefined) return this.get('date');
     if (typeof value != 'number')
       throw new Error(`Invalid value ${value}. Value must be a number.`);
 
@@ -594,7 +594,7 @@ export class BikramSambat implements BikramSambatProps {
    * @throws {Error} Throws an error if the value is not a number.
    */
   day(value?: number): number | BikramSambat {
-    if (!value) return this.get('day');
+    if (value === undefined) return this.get('day');
     if (typeof value != 'number')
       throw new Error(`Invalid value ${value}. Value must be a number.`);
 
