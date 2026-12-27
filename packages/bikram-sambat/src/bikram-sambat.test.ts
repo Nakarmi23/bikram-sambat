@@ -34,6 +34,15 @@ describe('Bikram Sambat', () => {
     expect(date2.adDate.toLocaleDateString()).toBe('6/29/2024');
   });
 
+  // Asia/Kathmandu changed its offset from +05:41:16 to +05:30 on 1920-01-01.
+  test.each(['1976-09-17', '1976-09-18', '1976-12-31', '1977-01-01'])(
+    'fromAD preserves the local calendar date for BS %s',
+    (bsDate) => {
+      const { adDate } = BikramSambat.parse(bsDate);
+      expect(BikramSambat.fromAD(adDate).format('YYYY-MM-DD')).toBe(bsDate);
+    }
+  );
+
   test('AD out of range parse', () => {
     expect(() => BikramSambat.fromAD('1913-04-12')).toThrowError();
     expect(() => BikramSambat.fromAD(new Date('2055-04-15'))).toThrowError();
