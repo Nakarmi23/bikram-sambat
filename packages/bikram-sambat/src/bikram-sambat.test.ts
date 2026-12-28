@@ -273,6 +273,22 @@ describe('Bikram Sambat', () => {
     expect(() => date.year(0)).toThrow('Year should be between 1970 and 2111');
   });
 
+  describe.each(['year', 'month', 'date', 'day'] as const)(
+    '%s setter',
+    (unit) => {
+      test.each([NaN, Infinity, -Infinity, 1.5])(
+        'rejects %s directly and through set()',
+        (value) => {
+          const date = BikramSambat.parse('2081-03-20');
+          const message = `${unit} must be an integer, got ${value}`;
+
+          expect(() => date[unit](value)).toThrow(message);
+          expect(() => date.set(unit, value)).toThrow(message);
+        }
+      );
+    }
+  );
+
   test('Date Between: isBetween', () => {
     const date = BikramSambat.parse('2081-03-16');
 

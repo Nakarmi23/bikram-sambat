@@ -35,6 +35,11 @@ const MAX_BS_YEAR = 2111;
 const MIN_MONTH = 1;
 const MAX_MONTH = 12;
 
+function validateSetterValue(unit: Exclude<UnitType, 'week'>, value: number) {
+  if (!Number.isInteger(value))
+    throw new Error(`${unit} must be an integer, got ${value}`);
+}
+
 /**
  * Represents a Bikram Sambat date.
  * Provides various methods to manipulate and format Bikram Sambat dates.
@@ -509,12 +514,11 @@ export class BikramSambat implements BikramSambatProps {
    *
    * @param {number} [value] - The year to set. If not provided, returns the current year.
    * @returns {number | BikramSambat} The current year if no value is provided, otherwise a new BikramSambat instance with the updated year.
-   * @throws {Error} Throws an error if the value is not a number or is out of range (1970 - 2111).
+   * @throws {Error} Throws an error if the value is not an integer or is out of range (1970 - 2111).
    */
   year(value?: number): number | BikramSambat {
     if (value === undefined) return this.get('year');
-    if (typeof value != 'number')
-      throw new Error(`Invalid value ${value}. Value must be a number.`);
+    validateSetterValue('year', value);
 
     if (value < MIN_BS_YEAR || value > MAX_BS_YEAR)
       throw new Error(
@@ -543,12 +547,11 @@ export class BikramSambat implements BikramSambatProps {
    *
    * @param {number} [value] - The month to set. If not provided, returns the current month.
    * @returns {number | BikramSambat} - The current month if no value is provided, otherwise a new BikramSambat instance with the updated month.
-   * @throws {Error} - Throws an error if the value is not a number.
+   * @throws {Error} - Throws an error if the value is not an integer.
    */
   month(value?: number): number | BikramSambat {
     if (value === undefined) return this.get('month');
-    if (typeof value != 'number')
-      throw new Error(`Invalid value ${value}. Value must be a number.`);
+    validateSetterValue('month', value);
 
     // if current date is 2081-03-03 and the value is 1, then 1 - 3 = -2 represents the number of months that needs to be added to the current date, which will result in the new date object being 2081-01-03.
     value = value - this.get('month');
@@ -573,12 +576,11 @@ export class BikramSambat implements BikramSambatProps {
    *
    * @param {number} [value] - The date to set. If not provided, returns the current date.
    * @returns {number | BikramSambat} The current date if no value is provided, otherwise a new BikramSambat instance with the updated date.
-   * @throws {Error} Throws an error if the value is not a number.
+   * @throws {Error} Throws an error if the value is not an integer.
    */
   date(value?: number): number | BikramSambat {
     if (value === undefined) return this.get('date');
-    if (typeof value != 'number')
-      throw new Error(`Invalid value ${value}. Value must be a number.`);
+    validateSetterValue('date', value);
 
     // if current date is 2081-03-03 and the value is 1, then 1 - 3 = -2 represents the number of days that needs to be added to the current date, which will result in the new date object being 2081-03-01.
     value = value - this.get('date');
@@ -591,12 +593,11 @@ export class BikramSambat implements BikramSambatProps {
    *
    * @param {number} [value] - The day of the week to set. If not provided, returns the current day of the week.
    * @returns {number|BikramSambat} The current day of the week if no value is provided, otherwise a new BikramSambat instance with the updated day of the week.
-   * @throws {Error} Throws an error if the value is not a number.
+   * @throws {Error} Throws an error if the value is not an integer.
    */
   day(value?: number): number | BikramSambat {
     if (value === undefined) return this.get('day');
-    if (typeof value != 'number')
-      throw new Error(`Invalid value ${value}. Value must be a number.`);
+    validateSetterValue('day', value);
 
     // if current week day is 4 (Thu) and the value is 1 (Mon), then 1 - 4 = -3 represents the number of days that needs to be added to the current date, which will result in the week day of the new date object being Monday.
     value = value - this.get('day');
@@ -610,7 +611,7 @@ export class BikramSambat implements BikramSambatProps {
    * @param {Exclude<UnitType, 'week'>} unit - The unit type to set the value of ('day', 'month', 'year', 'date').
    * @param {number} value - The value to set for the specified unit.
    * @returns {BikramSambat} A new BikramSambat instance with the updated unit value.
-   * @throws {Error} Throws an error if the value is not a number.
+   * @throws {Error} Throws an error if the value is not an integer.
    */
   set(unit: Exclude<UnitType, 'week'>, value: number): BikramSambat {
     if (typeof value != 'number')
