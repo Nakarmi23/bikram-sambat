@@ -24,7 +24,7 @@ export const parseAdString = (date: string) => {
         `Invalid date day: ${day}. Day should be between 1 and ${totalPossibleDays} for month ${month}.`
       );
 
-    return new Date(date);
+    return new Date(`${date}T00:00:00`);
   }
 
   throw new Error('Unable to parse AD string.');
