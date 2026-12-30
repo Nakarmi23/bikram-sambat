@@ -1,5 +1,11 @@
 # @nakarmi23/bikram-sambat
 
+## 1.5.1
+
+### Patch Changes
+
+- 6c3fae4: Fix `fromAD` returning the previous day after historical time zone changes, including in Kathmandu during BS 1976.
+
 ## 1.5.0
 
 ### Minor Changes
