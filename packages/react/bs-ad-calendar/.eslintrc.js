@@ -36,4 +36,16 @@ module.exports = {
     // Ignore dotfiles
     '.*.js',
   ],
+  overrides: [
+    {
+      // TypeScript already checks for undefined names, including types.
+      files: ['*.ts', '*.tsx'],
+      rules: { 'no-undef': 'off' },
+    },
+    {
+      // tsup loads its config from a default export.
+      files: ['tsup.config.ts'],
+      rules: { 'import/no-default-export': 'off' },
+    },
+  ],
 };
