@@ -35,6 +35,10 @@ const MAX_BS_YEAR = 2111;
 const MIN_MONTH = 1;
 const MAX_MONTH = 12;
 
+// Count local calendar dates independently of historical UTC offset changes.
+const calendarDayNumber = (date: dayjs.Dayjs): number =>
+  Date.UTC(date.year(), date.month(), date.date()) / 86_400_000;
+
 /**
  * Represents a Bikram Sambat date.
  * Provides various methods to manipulate and format Bikram Sambat dates.
@@ -144,7 +148,9 @@ export class BikramSambat implements BikramSambatProps {
       );
 
     const daysSinceStartOfPeriod =
-      englishDateDayjs.diff(matchingCalendarPeriod.startDate, 'days') + 1;
+      calendarDayNumber(englishDateDayjs) -
+      calendarDayNumber(dayjs(matchingCalendarPeriod.startDate)) +
+      1;
 
     const bsMonthsWithCumulativeDays = getMonthsWithCumulativeDays(
       matchingCalendarPeriod.nepYear
