@@ -18,6 +18,12 @@ describe('Bikram Sambat', () => {
     expect(() => BikramSambat.parse('1969-01-01')).toThrowError();
   });
 
+  test('AD strings start at local midnight on the BS New Year', () => {
+    const date = BikramSambat.fromAD('2024-04-13');
+    expect(date.format('YYYY-MM-DD')).toBe('2081-01-01');
+    expect(date.adDate).toEqual(new Date(2024, 3, 13));
+  });
+
   test('AD parse', () => {
     const date = BikramSambat.fromAD('2024-06-29');
     expect(date.bsDay).toBe(15);
@@ -26,7 +32,7 @@ describe('Bikram Sambat', () => {
     expect(date.weekDay).toBe(6);
     expect(date.adDate.toLocaleDateString()).toBe('6/29/2024');
 
-    const date2 = BikramSambat.fromAD(new Date('2024-06-29'));
+    const date2 = BikramSambat.fromAD(new Date(2024, 5, 29));
     expect(date2.bsDay).toBe(15);
     expect(date2.bsMonth).toBe(3);
     expect(date2.bsYear).toBe(2081);
@@ -36,7 +42,7 @@ describe('Bikram Sambat', () => {
 
   test('AD out of range parse', () => {
     expect(() => BikramSambat.fromAD('1913-04-12')).toThrowError();
-    expect(() => BikramSambat.fromAD(new Date('2055-04-15'))).toThrowError();
+    expect(() => BikramSambat.fromAD(new Date(2055, 3, 15))).toThrowError();
   });
 
   test('clone', () => {
