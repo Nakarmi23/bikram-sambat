@@ -9,7 +9,7 @@
     "test:watch": "turbo test:watch",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
     "add:bs": "pnpm add --filter @nakarmi23/bikram-sambat",
     "release": "turbo build && changeset publish",
     "storybook": "turbo storybook"
