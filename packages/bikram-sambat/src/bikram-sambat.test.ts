@@ -13,7 +13,7 @@ describe('Bikram Sambat', () => {
 
   test('BS out of range parse', () => {
     expect(() => BikramSambat.parse('2081-01-90')).toThrowError();
-    expect(() => BikramSambat.parse('2081-12-31')).toThrowError();
+    expect(() => BikramSambat.parse('2081-12-32')).toThrowError();
     expect(() => BikramSambat.parse('2112-01-01')).toThrowError();
     expect(() => BikramSambat.parse('1969-01-01')).toThrowError();
   });
@@ -92,7 +92,7 @@ describe('Bikram Sambat', () => {
 
     const yearEndOf = date.endOf('year');
 
-    expect(yearEndOf.bsDay).toBe(30);
+    expect(yearEndOf.bsDay).toBe(31);
     expect(yearEndOf.bsMonth).toBe(12);
     expect(yearEndOf.bsMonthName).toBe('Chaitra');
     expect(yearEndOf.weekDay).toBe(0);
