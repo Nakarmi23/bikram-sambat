@@ -186,7 +186,7 @@ Get the value of a specific unit.
 Get or set the Bikram Sambat year.
 
 - Parameters:
-  - `value` (number): Optional. The year to set.
+  - `value` (integer): Optional. The year to set.
 - Returns: number | instance of BikramSambat
 - Example:
 
@@ -201,14 +201,14 @@ Get or set the Bikram Sambat year.
 Get or set the Bikram Sambat month.
 
 - Parameters:
-  - `value` (number): Optional. The month to set.
+  - `value` (integer): Optional. The month to set.
 - Returns: number | instance of BikramSambat
 - Example:
 
   ```typescript
   const bsDate = BikramSambat.parse('2081-03-14');
   console.log(bsDate.month()); //3
-  console.log(bsDate.month(2080)); // instance of BikramSambat
+  console.log(bsDate.month(0)); // BikramSambat for 2080-12-14 (last month of the previous year)
   ```
 
 #### .date(value) => number | instance of BikramSambat
@@ -216,14 +216,14 @@ Get or set the Bikram Sambat month.
 Get or set the Bikram Sambat day of month.
 
 - Parameters:
-  - `value` (number): Optional. The day of month to set.
+  - `value` (integer): Optional. The day of month to set.
 - Returns: number | instance of BikramSambat
 - Example:
 
   ```typescript
   const bsDate = BikramSambat.parse('2081-03-14');
   console.log(bsDate.date()); //14
-  console.log(bsDate.year(2080)); // instance of BikramSambat
+  console.log(bsDate.date(0)); // BikramSambat for 2081-02-32 (last day of the previous month)
   ```
 
 #### .day(value) => number | instance of BikramSambat
@@ -231,14 +231,14 @@ Get or set the Bikram Sambat day of month.
 Get or set the Bikram Sambat day of week.
 
 - Parameters:
-  - `value` (number): Optional. The day of week to set.
+  - `value` (integer): Optional. The day of week to set.
 - Returns: number | instance of BikramSambat
 - Example:
 
   ```typescript
   const bsDate = BikramSambat.parse('2081-03-14');
   console.log(bsDate.day()); // 5
-  console.log(bsDate.day(0)); // instance of BikramSambat
+  console.log(bsDate.day(0)); // BikramSambat for 2081-03-09 (Sunday of the same week)
   ```
 
 #### .set(unit, value) => instance of BikramSambat
@@ -247,7 +247,7 @@ Set the value of a specific unit. Using set is equivalent to using .year, .month
 
 - Parameters:
   - `unit` (string): Unit of time.
-  - `value` (number): The value set according to the unit provided.
+  - `value` (integer): The value to set. Like the individual setters, this rejects `NaN`, infinities and fractions.
 - Returns: instance of BikramSambat
 - Example:
 

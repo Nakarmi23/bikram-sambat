@@ -255,6 +255,40 @@ describe('Bikram Sambat', () => {
     expect(newWeekDaySetDate.adDate.toLocaleDateString()).toBe('6/20/2024');
   });
 
+  test('Zero selects Sunday through day() and set()', () => {
+    const date = BikramSambat.parse('2081-03-20');
+    const sunday = BikramSambat.parse('2081-03-16');
+
+    expect(date.day(0)).toEqual(sunday);
+    expect(date.set('day', 0)).toEqual(sunday);
+    expect(sunday.day(0)).toEqual(sunday);
+    expect(date.day()).toBe(4);
+  });
+
+  test('Zero rolls back the date and month but is outside the year range', () => {
+    const date = BikramSambat.parse('2081-03-20');
+
+    expect(date.date(0)).toEqual(BikramSambat.parse('2081-02-32'));
+    expect(date.month(0)).toEqual(BikramSambat.parse('2080-12-20'));
+    expect(() => date.year(0)).toThrow('Year should be between 1970 and 2111');
+  });
+
+  describe.each(['year', 'month', 'date', 'day'] as const)(
+    '%s setter',
+    (unit) => {
+      test.each([NaN, Infinity, -Infinity, 1.5])(
+        'rejects %s directly and through set()',
+        (value) => {
+          const date = BikramSambat.parse('2081-03-20');
+          const message = `${unit} must be an integer, got ${value}`;
+
+          expect(() => date[unit](value)).toThrow(message);
+          expect(() => date.set(unit, value)).toThrow(message);
+        }
+      );
+    }
+  );
+
   test('Date Between: isBetween', () => {
     const date = BikramSambat.parse('2081-03-16');
 
