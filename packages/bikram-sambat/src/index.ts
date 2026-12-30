@@ -130,6 +130,8 @@ export class BikramSambat implements BikramSambatProps {
       throw new Error('This function only accepts string or Date object.');
 
     const englishDateDayjs = dayjs(date);
+    if (!englishDateDayjs.isValid()) throw new Error('Invalid AD date.');
+
     const matchingCalendarPeriod = nepEngCalenderMaps.find((calendarPeriod) => {
       const startDate = dayjs(calendarPeriod.startDate);
       const endDate = dayjs(calendarPeriod.endDate);

@@ -19,7 +19,7 @@ export const parseAdString = (date: string) => {
 
     const totalPossibleDays = getADMonthTotalDays(month, year);
 
-    if (day < 1 || month > totalPossibleDays)
+    if (day < 1 || day > totalPossibleDays)
       throw new Error(
         `Invalid date day: ${day}. Day should be between 1 and ${totalPossibleDays} for month ${month}.`
       );
