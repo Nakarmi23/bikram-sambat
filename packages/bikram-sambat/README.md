@@ -354,6 +354,7 @@ Returns a cloned BikramSambat object and set it to the end of a unit of time.
 #### .add(value, unit) -> instance of BikramSambat
 
 Returns a cloned BikramSambat object with a specified amount of time added.
+When adding months or years, a day that does not exist in the target month becomes the last day of that month.
 
 - Parameters:
   - `value` (number): Amount of time to add.
@@ -364,6 +365,9 @@ Returns a cloned BikramSambat object with a specified amount of time added.
   ```typescript
   const bsDate = BikramSambat.parse('2081-03-14');
   console.log(bsDate.add(1, 'month')); // 2081-04-14
+
+  const endOfChaitra = BikramSambat.parse('2081-12-31');
+  console.log(endOfChaitra.add(1, 'year').format('YYYY-MM-DD')); // 2082-12-30
   ```
 
 ##### List of all available units
@@ -377,6 +381,7 @@ Returns a cloned BikramSambat object with a specified amount of time added.
 #### .sub(value, unit) -> instance of BikramSambat
 
 Returns a cloned BikramSambat object with a specified amount of time subtracted.
+Subtracting months or years follows the same last-day rule as `.add()`.
 
 - Parameters:
   - `value` (number): Amount of time to subtract.

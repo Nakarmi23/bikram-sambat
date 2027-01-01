@@ -126,6 +126,31 @@ describe('Bikram Sambat', () => {
     expect(yearAddDate.adDate.toLocaleDateString()).toBe('9/21/2026');
   });
 
+  test('adding and subtracting years clamp the day in a shorter month', () => {
+    const date = BikramSambat.parse('2081-12-31');
+
+    expect(date.add(1, 'year')).toEqual(BikramSambat.parse('2082-12-30'));
+    expect(date.add(12, 'month')).toEqual(BikramSambat.parse('2082-12-30'));
+    expect(date.sub(1, 'year')).toEqual(BikramSambat.parse('2080-12-30'));
+    expect(date.format('YYYY-MM-DD')).toBe('2081-12-31');
+  });
+
+  test('year arithmetic uses the length of the destination month', () => {
+    const date = BikramSambat.parse('2081-08-30');
+
+    expect(date.add(1, 'year')).toEqual(BikramSambat.parse('2082-08-29'));
+    expect(date.add(3, 'year')).toEqual(BikramSambat.parse('2084-08-30'));
+  });
+
+  test('year arithmetic reports the correct year limit', () => {
+    expect(() => BikramSambat.parse('1970-05-05').sub(1, 'year')).toThrow(
+      'minimum year limit'
+    );
+    expect(() => BikramSambat.parse('2111-05-05').add(1, 'year')).toThrow(
+      'maximum year limit'
+    );
+  });
+
   test('Date Manipulation: sub', () => {
     const date = BikramSambat.parse('2081-03-04');
 
