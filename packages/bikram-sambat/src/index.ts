@@ -230,6 +230,7 @@ export class BikramSambat implements BikramSambatProps {
 
   /**
    * Returns a cloned BikramSambat object with a specified amount of time added.
+   * For month and year additions, a day past the end of the target month becomes its last day.
    * @param {number} value - The amount of the specified unit to add to the date.
    * @param {ManipulateType} [unit='day'] - The unit of time to add. Valid units include 'day', 'month', 'year'.
    * @returns {BikramSambat} A new {@link BikramSambat} date with the specified amount of time added
@@ -241,18 +242,8 @@ export class BikramSambat implements BikramSambatProps {
       bsDay: this.bsDay,
     };
 
-    if (unit == 'year') {
+    if (unit === 'year') {
       newDate.bsYear += value;
-
-      if (newDate.bsYear > MAX_BS_YEAR) {
-        throw new Error(
-          'The current add operation will exceed the maximum year limit.'
-        );
-      } else if (newDate.bsYear < MIN_BS_YEAR) {
-        throw new Error(
-          'The current add operation will fall short of the maximum year limit.'
-        );
-      }
     } else if (unit === 'month') {
       const totalMonths = newDate.bsMonth + value;
       const yearDelta = Math.floor((totalMonths - 1) / 12);
@@ -260,25 +251,24 @@ export class BikramSambat implements BikramSambatProps {
       newDate.bsMonth = ((totalMonths % 12) + 12) % 12 || 12;
 
       newDate.bsYear += yearDelta;
-
-      if (newDate.bsYear > MAX_BS_YEAR) {
-        throw new Error(
-          'The current add operation will exceed the maximum year limit.'
-        );
-      } else if (newDate.bsYear < MIN_BS_YEAR) {
-        throw new Error(
-          'The current add operation will fall short of the minimum year limit.'
-        );
-      }
-
-      if (
-        newDate.bsDay > getBSMonthTotalDays(newDate.bsMonth, newDate.bsYear)
-      ) {
-        newDate.bsDay = getBSMonthTotalDays(newDate.bsMonth, newDate.bsYear);
-      }
     } else {
       return BikramSambat.fromAD(dayjs(this.adDate).add(value, unit).toDate());
     }
+
+    if (newDate.bsYear > MAX_BS_YEAR) {
+      throw new Error(
+        'The current add operation will exceed the maximum year limit.'
+      );
+    } else if (newDate.bsYear < MIN_BS_YEAR) {
+      throw new Error(
+        'The current add operation will fall short of the minimum year limit.'
+      );
+    }
+
+    newDate.bsDay = Math.min(
+      newDate.bsDay,
+      getBSMonthTotalDays(newDate.bsMonth, newDate.bsYear)
+    );
 
     return BikramSambat.parse(
       `${newDate.bsYear}-${newDate.bsMonth.toString().padStart(2, '0')}-${newDate.bsDay.toString().padStart(2, '0')}`
@@ -287,6 +277,7 @@ export class BikramSambat implements BikramSambatProps {
 
   /**
    * Returns a cloned BikramSambat object with a specified amount of time subtracted.
+   * For months and years, this follows the same day adjustment as {@link BikramSambat.add}.
    * @param {number} value - The amount of the specified unit to subtract from the date.
    * @param {ManipulateType} [unit='day'] - The unit of time to subtract. Valid units include 'day', 'month', 'year'.
    * @returns {BikramSambat} A new {@link BikramSambat} date with the specified amount of time subtracted
